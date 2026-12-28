@@ -6,260 +6,195 @@
 <title>Olive Restaurant | Mediterranean Dining</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: #f5f1e8;
-  color: #252c20;
-}
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #202a1e;
-  padding: 18px;
-  text-align: center;
-}
-nav a {
-  color: #e8dfc9;
-  margin: 12px;
-  text-decoration: none;
-  display: inline-block;
-}
-.hero {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-  color: white;
-  background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.65)),
-  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85') center/cover no-repeat;
-  background-color: #35432b;
-}
-h1 {
-  font-size: clamp(60px,12vw,150px);
-  letter-spacing: 8px;
-  color: #fff8e9;
-  margin: 20px 0;
-  font-weight: normal;
-}
-h2 {
-  font-size: clamp(30px,5vw,44px);
-  color: #35432b;
-  font-weight: normal;
-}
-p {
-  line-height: 1.8;
-}
-.subtitle {
-  letter-spacing: 5px;
-  font-size: 13px;
-}
-.btn {
-  display: inline-block;
-  background: #bc9a60;
-  color: #171d15;
-  padding: 16px 30px;
-  text-decoration: none;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
-  margin-top: 20px;
-  transition: .3s;
-}
-.btn:hover {
-  background: #d7bb85;
-  transform: translateY(-3px);
-}
-section {
-  padding: 90px 24px;
-  max-width: 1150px;
-  margin: auto;
-  text-align: center;
-  scroll-margin-top: 100px;
-}
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 25px;
-}
-.dish {
-  background: #fffdf8;
-  border: 1px solid #ded5c5;
-  border-radius: 8px;
-  overflow: hidden;
-  padding: 0 0 25px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.06);
-  transition: .3s;
-}
-.dish:hover {
-  transform: translateY(-5px);
-}
-.dish p {
-  padding: 0 18px;
-}
-.dish img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  background: #e8dfd0;
-}
-.price {
-  color: #94703c;
-  font-size: 22px;
-}
-#reservation {
-  background: #35432b;
-  color: white;
-  max-width: none;
-}
-#reservation h2 {
-  color: #e8d2a4;
-}
-footer {
-  padding: 30px;
-  text-align: center;
-  background: #202a1e;
-  color: #aaa;
-}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,serif;background:#f5f1e8;color:#252c20}
+nav{position:sticky;top:0;z-index:20;background:#202a1e;padding:18px;text-align:center}
+nav a{color:#e8dfc9;margin:12px;text-decoration:none;display:inline-block}
+.lang{background:transparent;color:#e8dfc9;border:1px solid #bc9a60;padding:8px 12px;cursor:pointer;border-radius:4px}
+.lang.active{background:#bc9a60;color:#202a1e}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;color:white;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85') center/cover no-repeat;background-color:#35432b}
+h1{font-size:clamp(60px,12vw,150px);letter-spacing:8px;color:#fff8e9;margin:20px 0;font-weight:normal}
+h2{font-size:clamp(30px,5vw,44px);color:#35432b;font-weight:normal}
+p{line-height:1.8}
+.subtitle{letter-spacing:5px;font-size:13px}
+.btn{display:inline-block;background:#bc9a60;color:#171d15;padding:16px 30px;text-decoration:none;border:0;border-radius:4px;cursor:pointer;font-size:16px;margin-top:20px;transition:.3s}
+.btn:hover{background:#d7bb85;transform:translateY(-3px)}
+section{padding:90px 24px;max-width:1150px;margin:auto;text-align:center;scroll-margin-top:130px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.dish{background:#fffdf8;border:1px solid #ded5c5;border-radius:8px;overflow:hidden;padding:0 0 25px;box-shadow:0 8px 25px rgba(0,0,0,.06);transition:.3s}
+.dish:hover{transform:translateY(-5px)}
+.dish p{padding:0 18px}
+.dish img{width:100%;height:230px;object-fit:cover;background:#e8dfd0}
+.price{color:#94703c;font-size:22px}
+#reservation{background:#35432b;color:white;max-width:none}
+#reservation h2{color:#e8d2a4}
+footer{padding:30px;text-align:center;background:#202a1e;color:#ccc}
+@media(max-width:850px){.menu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.menu{grid-template-columns:1fr}nav a{margin:6px;font-size:14px}section{padding:55px 20px}}
 </style>
 </head>
 
 <body>
 
 <nav>
-  <a href="#home">Αρχική</a>
-  <a href="#about">Σχετικά</a>
-  <a href="#menu">Μενού</a>
-  <a href="#reservation">Κρατήσεις</a>
+<a href="#home" data-el="Αρχική" data-en="Home">Αρχική</a>
+<a href="#about" data-el="Σχετικά" data-en="About">Σχετικά</a>
+<a href="#menu" data-el="Μενού" data-en="Menu">Μενού</a>
+<a href="#reservation" data-el="Κρατήσεις" data-en="Reservations">Κρατήσεις</a>
+
+<button id="el" class="lang active" onclick="setLanguage('el')" aria-pressed="true">EL</button>
+<button id="en" class="lang" onclick="setLanguage('en')" aria-pressed="false">EN</button>
 </nav>
 
 <header class="hero" id="home">
-  <div class="subtitle">MEDITERRANEAN FINE DINING</div>
-  <h1>OLIVE</h1>
-  <div class="subtitle">RESTAURANT</div>
-  <p>Η αυθεντική γεύση της Μεσογείου.</p>
-  <a class="btn" href="#reservation">Κάντε κράτηση</a>
+<div class="subtitle">MEDITERRANEAN FINE DINING</div>
+<h1>OLIVE</h1>
+<div class="subtitle">RESTAURANT</div>
+
+<p data-el="Η αυθεντική γεύση της Μεσογείου."
+data-en="The authentic taste of the Mediterranean.">
+Η αυθεντική γεύση της Μεσογείου.
+</p>
+
+<a class="btn" href="#reservation"
+data-el="Κάντε κράτηση"
+data-en="Book a table">Κάντε κράτηση</a>
 </header>
 
 <section id="about">
-  <h2>Η φιλοσοφία μας</h2>
-  <p>
-    Στο Olive Restaurant συνδυάζουμε
-    τη μεσογειακή παράδοση με τη σύγχρονη
-    γαστρονομία. Φρέσκα υλικά, μοναδικές
-    γεύσεις και αυθεντική φιλοξενία.
-  </p>
+<h2 data-el="Η φιλοσοφία μας" data-en="Our Philosophy">Η φιλοσοφία μας</h2>
+
+<p data-el="Στο Olive Restaurant συνδυάζουμε τη μεσογειακή παράδοση με τη σύγχρονη γαστρονομία. Φρέσκα υλικά, μοναδικές γεύσεις και αυθεντική φιλοξενία."
+data-en="At Olive Restaurant, Mediterranean tradition meets modern gastronomy. Fresh ingredients, unique flavors and authentic hospitality.">
+Στο Olive Restaurant συνδυάζουμε τη μεσογειακή παράδοση με τη σύγχρονη γαστρονομία. Φρέσκα υλικά, μοναδικές γεύσεις και αυθεντική φιλοξενία.
+</p>
 </section>
 
 <section id="menu">
-  <h2>Το μενού μας</h2>
-  <div class="menu">
+<h2 data-el="Το μενού μας" data-en="Our Menu">Το μενού μας</h2>
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/1239312/pexels-photo-1239312.jpeg?w=800" alt="Greek Salad" loading="lazy">
-      <h3>Greek Salad</h3>
-      <p>Ντομάτα, φέτα, ελιές και ελαιόλαδο.</p>
-      <div class="price">12€</div>
-    </div>
+<div class="menu">
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/7807407/pexels-photo-7807407.jpeg?w=800" alt="Beef Tagliata" loading="lazy">
-      <h3>Beef Tagliata</h3>
-      <p>Μοσχάρι, ρόκα και παρμεζάνα.</p>
-      <div class="price">28€</div>
-    </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/1239312/pexels-photo-1239312.jpeg?w=800" alt="Greek Salad" loading="lazy">
+<h3>Greek Salad</h3>
+<p data-el="Ντομάτα, φέτα, ελιές και ελαιόλαδο."
+data-en="Tomatoes, feta cheese, olives and olive oil.">Ντομάτα, φέτα, ελιές και ελαιόλαδο.</p>
+<div class="price">12€</div>
+</div>
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/6046671/pexels-photo-6046671.jpeg?w=800" alt="Ψητό ψάρι" loading="lazy">
-      <h3>Sea Bass</h3>
-      <p>Λαβράκι με λαχανικά εποχής.</p>
-      <div class="price">26€</div>
-    </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/7807407/pexels-photo-7807407.jpeg?w=800" alt="Beef Tagliata" loading="lazy">
+<h3>Beef Tagliata</h3>
+<p data-el="Μοσχάρι, ρόκα και παρμεζάνα."
+data-en="Sliced beef, rocket and parmesan.">Μοσχάρι, ρόκα και παρμεζάνα.</p>
+<div class="price">28€</div>
+</div>
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/23627779/pexels-photo-23627779.jpeg?w=800" alt="Seafood Risotto" loading="lazy">
-      <h3>Seafood Risotto</h3>
-      <p>Κρεμώδες ριζότο με θαλασσινά.</p>
-      <div class="price">24€</div>
-    </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/6046671/pexels-photo-6046671.jpeg?w=800" alt="Grilled fish" loading="lazy">
+<h3>Sea Bass</h3>
+<p data-el="Λαβράκι με λαχανικά εποχής."
+data-en="Sea bass with seasonal vegetables.">Λαβράκι με λαχανικά εποχής.</p>
+<div class="price">26€</div>
+</div>
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/6287545/pexels-photo-6287545.jpeg?w=800" alt="Fresh Pasta" loading="lazy">
-      <h3>Fresh Pasta</h3>
-      <p>Φρέσκα ζυμαρικά με μανιτάρια.</p>
-      <div class="price">19€</div>
-    </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/23627779/pexels-photo-23627779.jpeg?w=800" alt="Seafood Risotto" loading="lazy">
+<h3>Seafood Risotto</h3>
+<p data-el="Κρεμώδες ριζότο με θαλασσινά."
+data-en="Creamy seafood risotto.">Κρεμώδες ριζότο με θαλασσινά.</p>
+<div class="price">24€</div>
+</div>
 
-    <div class="dish">
-      <img src="https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?w=800" alt="Cheesecake" loading="lazy">
-      <h3>Cheesecake</h3>
-      <p>Χειροποίητο cheesecake.</p>
-      <div class="price">9€</div>
-    </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/6287545/pexels-photo-6287545.jpeg?w=800" alt="Fresh Pasta" loading="lazy">
+<h3>Fresh Pasta</h3>
+<p data-el="Φρέσκα ζυμαρικά με μανιτάρια."
+data-en="Fresh pasta with mushrooms.">Φρέσκα ζυμαρικά με μανιτάρια.</p>
+<div class="price">19€</div>
+</div>
 
-  </div>
+<div class="dish">
+<img src="https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?w=800" alt="Cheesecake" loading="lazy">
+<h3>Cheesecake</h3>
+<p data-el="Χειροποίητο cheesecake."
+data-en="Homemade cheesecake.">Χειροποίητο cheesecake.</p>
+<div class="price">9€</div>
+</div>
+
+</div>
 </section>
 
 <section id="reservation">
-  <h2>Κρατήσεις</h2>
-  <p>
-    Ο ψηφιακός βοηθός μας είναι διαθέσιμος
-    για να σας εξυπηρετήσει στα ελληνικά
-    και στα αγγλικά.
-  </p>
-  <button class="btn" onclick="openChat()">
-    Μιλήστε με τον AI βοηθό
-  </button>
+
+<h2 data-el="Κρατήσεις" data-en="Reservations">Κρατήσεις</h2>
+
+<p data-el="Ο ψηφιακός βοηθός μας είναι διαθέσιμος για να σας εξυπηρετήσει στα ελληνικά και στα αγγλικά."
+data-en="Our digital assistant is available to help you in Greek and English.">
+Ο ψηφιακός βοηθός μας είναι διαθέσιμος για να σας εξυπηρετήσει στα ελληνικά και στα αγγλικά.
+</p>
+
+<button class="btn" onclick="openChat()"
+data-el="Μιλήστε με τον AI βοηθό"
+data-en="Chat with our AI assistant">
+Μιλήστε με τον AI βοηθό
+</button>
+
 </section>
 
 <footer>
-  <p>OLIVE RESTAURANT</p>
-  <p>AI Restaurant Assistant — Demo Website</p>
-  <p>Δοκιμαστική ιστοσελίδα · Ενδεικτικές φωτογραφίες</p>
+<p>OLIVE RESTAURANT</p>
+<p>AI Restaurant Assistant — Demo Website</p>
+<p data-el="Δοκιμαστική ιστοσελίδα · Ενδεικτικές φωτογραφίες"
+data-en="Demo website · Illustrative photographs">
+Δοκιμαστική ιστοσελίδα · Ενδεικτικές φωτογραφίες
+</p>
 </footer>
 
 <script>
-function openChat() {
-  if (window.voiceflow && window.voiceflow.chat) {
+function setLanguage(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-el][data-en]').forEach(function(element){
+    element.textContent = element.getAttribute('data-'+lang);
+  });
+  document.querySelectorAll('.lang').forEach(function(button){
+    var active = button.id === lang;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+}
+
+function openChat(){
+  if(window.voiceflow && window.voiceflow.chat){
     window.voiceflow.chat.open();
-  } else {
-    alert('Ο βοηθός δεν έχει φορτώσει ακόμη. Δοκιμάστε ξανά.');
+  }else{
+    alert(document.documentElement.lang === 'en'
+      ? 'The assistant is loading. Please try again.'
+      : 'Ο βοηθός δεν έχει φορτώσει ακόμη. Δοκιμάστε ξανά.');
   }
 }
 </script>
 
 <script type="text/javascript">
-(function(d, t) {
-  var v = d.createElement(t),
-      s = d.getElementsByTagName(t)[0];
+(function(d,t){
+  var v=d.createElement(t),
+  s=d.getElementsByTagName(t)[0];
 
-  v.onload = function() {
+  v.onload=function(){
     window.voiceflow.chat.load({
-      verify: {
-        projectID: '6b305afd332581c52b82fa19'
-      },
-      url: 'https://general-runtime.voiceflow.com',
-      voice: {
-        url: 'https://runtime-api.voiceflow.com'
-      },
-      environmentID: 'main',
-      versionVariant: 'draft'
+      verify:{projectID:'6b305afd332581c52b82fa19'},
+      url:'https://general-runtime.voiceflow.com',
+      voice:{url:'https://runtime-api.voiceflow.com'},
+      environmentID:'main',
+      versionVariant:'draft'
     });
   };
 
-  v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
-  v.type = 'text/javascript';
-  s.parentNode.insertBefore(v, s);
-})(document, 'script');
+  v.src='https://cdn.voiceflow.com/widget-next/bundle.mjs';
+  v.type='text/javascript';
+  s.parentNode.insertBefore(v,s);
+})(document,'script');
 </script>
 
 </body>
