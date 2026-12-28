@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olive Restaurant | Mediterranean Dining</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #101510;
+  color: #f5f0e5;
+}
+nav {
+  background: #101510;
+  padding: 22px;
+  text-align: center;
+}
+nav a {
+  color: #d4b578;
+  margin: 12px;
+  text-decoration: none;
+  display: inline-block;
+}
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg,#101510,#35432b);
+}
+h1 {
+  font-size: clamp(48px, 9vw, 90px);
+  color: #d4b578;
+  margin: 20px 0;
+  font-weight: normal;
+}
+h2 {
+  font-size: 36px;
+  color: #d4b578;
+  font-weight: normal;
+}
+p {
+  line-height: 1.8;
+}
+.subtitle {
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+.btn {
+  display: inline-block;
+  background: #d4b578;
+  color: #101510;
+  padding: 16px 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+}
+section {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+.dish {
+  background: #1d271b;
+  padding: 30px;
+  border: 1px solid #49533b;
+}
+.price {
+  color: #d4b578;
+  font-size: 22px;
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #080c08;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Αρχική</a>
+  <a href="#about">Σχετικά</a>
+  <a href="#menu">Μενού</a>
+  <a href="#reservation">Κρατήσεις</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="subtitle">MEDITERRANEAN FINE DINING</div>
+  <h1>OLIVE</h1>
+  <div class="subtitle">RESTAURANT</div>
+  <p>Η αυθεντική γεύση της Μεσογείου.</p>
+  <a class="btn" href="#reservation">Κάντε κράτηση</a>
+</header>
+
+<section id="about">
+  <h2>Η φιλοσοφία μας</h2>
+  <p>
+    Στο Olive Restaurant συνδυάζουμε
+    τη μεσογειακή παράδοση με τη σύγχρονη
+    γαστρονομία. Φρέσκα υλικά, μοναδικές
+    γεύσεις και αυθεντική φιλοξενία.
+  </p>
+</section>
+
+<section id="menu">
+  <h2>Το μενού μας</h2>
+  <div class="menu">
+
+    <div class="dish">
+      <h3>Greek Salad</h3>
+      <p>Ντομάτα, φέτα, ελιές και ελαιόλαδο.</p>
+      <div class="price">12€</div>
+    </div>
+
+    <div class="dish">
+      <h3>Beef Tagliata</h3>
+      <p>Μοσχάρι, ρόκα και παρμεζάνα.</p>
+      <div class="price">28€</div>
+    </div>
+
+    <div class="dish">
+      <h3>Sea Bass</h3>
+      <p>Λαβράκι με λαχανικά εποχής.</p>
+      <div class="price">26€</div>
+    </div>
+
+    <div class="dish">
+      <h3>Seafood Risotto</h3>
+      <p>Κρεμώδες ριζότο με θαλασσινά.</p>
+      <div class="price">24€</div>
+    </div>
+
+    <div class="dish">
+      <h3>Fresh Pasta</h3>
+      <p>Φρέσκα ζυμαρικά με μανιτάρια.</p>
+      <div class="price">19€</div>
+    </div>
+
+    <div class="dish">
+      <h3>Cheesecake</h3>
+      <p>Χειροποίητο cheesecake.</p>
+      <div class="price">9€</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="reservation">
+  <h2>Κρατήσεις</h2>
+  <p>
+    Ο ψηφιακός βοηθός μας είναι διαθέσιμος
+    για να σας εξυπηρετήσει στα ελληνικά
+    και στα αγγλικά.
+  </p>
+  <button class="btn" onclick="openChat()">
+    Μιλήστε με τον AI βοηθό
+  </button>
+</section>
+
+<footer>
+  <p>OLIVE RESTAURANT</p>
+  <p>AI Restaurant Assistant — Demo Website</p>
+</footer>
+
+<script>
+function openChat() {
+  if (window.voiceflow && window.voiceflow.chat) {
+    window.voiceflow.chat.open();
+  } else {
+    alert('Ο βοηθός δεν έχει φορτώσει ακόμη. Δοκιμάστε ξανά.');
+  }
+}
+</script>
+
+<script type="text/javascript">
+  (function(d, t) {
+    var v = d.createElement(t),
+        s = d.getElementsByTagName(t)[0];
+
+    v.onload = function() {
+      window.voiceflow.chat.load({
+        verify: {
+          projectID: '6b305afd332581c52b82fa19'
+        },
+        url: 'https://general-runtime.voiceflow.com',
+        voice: {
+          url: 'https://runtime-api.voiceflow.com'
+        },
+        environmentID: 'main',
+        versionVariant: 'draft'
+      });
+    };
+
+    v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+    v.type = 'text/javascript';
+    s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>
+
+</body>
+</html>
