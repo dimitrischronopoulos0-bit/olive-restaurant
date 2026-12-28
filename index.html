@@ -307,3 +307,48 @@ footer {
   background: #202a1e;
 }
 </style>
+
+<style>
+.dish {
+  overflow: hidden;
+  padding: 0 0 25px;
+}
+
+.dish::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+  background-color: #e8dfd0;
+}
+
+.dish p {
+  padding: 0 18px;
+}
+
+.dish:nth-child(1)::before {
+  background-image: url('https://images.pexels.com/photos/1239312/pexels-photo-1239312.jpeg?w=800');
+}
+
+.dish:nth-child(2)::before {
+  background-image: url('https://images.pexels.com/photos/7807407/pexels-photo-7807407.jpeg?w=800');
+}
+
+.dish:nth-child(3)::before {
+  background-image: url('https://images.pexels.com/photos/6046671/pexels-photo-6046671.jpeg?w=800');
+}
+
+.dish:nth-child(4)::before {
+  background-image: url('https://images.pexels.com/photos/23627779/pexels-photo-23627779.jpeg?w=800');
+}
+
+.dish:nth-child(5)::before {
+  background-image: url('https://images.pexels.com/photos/6287545/pexels-photo-6287545.jpeg?w=800');
+}
+
+.dish:nth-child(6)::before {
+  background-image: url('https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?w=800');
+}
+</style>
