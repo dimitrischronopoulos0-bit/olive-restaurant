@@ -13,39 +13,46 @@
 body {
   margin: 0;
   font-family: Georgia, serif;
-  background: #101510;
-  color: #f5f0e5;
+  background: #f5f1e8;
+  color: #252c20;
 }
 nav {
-  background: #101510;
-  padding: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #202a1e;
+  padding: 18px;
   text-align: center;
 }
 nav a {
-  color: #d4b578;
+  color: #e8dfc9;
   margin: 12px;
   text-decoration: none;
   display: inline-block;
 }
 .hero {
-  min-height: 85vh;
+  min-height: 90vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 30px;
-  background: linear-gradient(135deg,#101510,#35432b);
+  color: white;
+  background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.65)),
+  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85') center/cover no-repeat;
+  background-color: #35432b;
 }
 h1 {
-  font-size: clamp(48px, 9vw, 90px);
-  color: #d4b578;
+  font-size: clamp(60px,12vw,150px);
+  letter-spacing: 8px;
+  color: #fff8e9;
   margin: 20px 0;
   font-weight: normal;
 }
 h2 {
-  font-size: 36px;
-  color: #d4b578;
+  font-size: clamp(30px,5vw,44px);
+  color: #35432b;
   font-weight: normal;
 }
 p {
@@ -57,39 +64,70 @@ p {
 }
 .btn {
   display: inline-block;
-  background: #d4b578;
-  color: #101510;
+  background: #bc9a60;
+  color: #171d15;
   padding: 16px 30px;
   text-decoration: none;
   border: none;
+  border-radius: 4px;
   cursor: pointer;
   font-size: 16px;
   margin-top: 20px;
+  transition: .3s;
+}
+.btn:hover {
+  background: #d7bb85;
+  transform: translateY(-3px);
 }
 section {
-  padding: 70px 20px;
-  max-width: 1000px;
+  padding: 90px 24px;
+  max-width: 1150px;
   margin: auto;
   text-align: center;
+  scroll-margin-top: 100px;
 }
 .menu {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 20px;
+  gap: 25px;
 }
 .dish {
-  background: #1d271b;
-  padding: 30px;
-  border: 1px solid #49533b;
+  background: #fffdf8;
+  border: 1px solid #ded5c5;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0 0 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+  transition: .3s;
+}
+.dish:hover {
+  transform: translateY(-5px);
+}
+.dish p {
+  padding: 0 18px;
+}
+.dish img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #e8dfd0;
 }
 .price {
-  color: #d4b578;
+  color: #94703c;
   font-size: 22px;
+}
+#reservation {
+  background: #35432b;
+  color: white;
+  max-width: none;
+}
+#reservation h2 {
+  color: #e8d2a4;
 }
 footer {
   padding: 30px;
   text-align: center;
-  background: #080c08;
+  background: #202a1e;
   color: #aaa;
 }
 </style>
@@ -127,36 +165,42 @@ footer {
   <div class="menu">
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/1239312/pexels-photo-1239312.jpeg?w=800" alt="Greek Salad" loading="lazy">
       <h3>Greek Salad</h3>
       <p>Ντομάτα, φέτα, ελιές και ελαιόλαδο.</p>
       <div class="price">12€</div>
     </div>
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/7807407/pexels-photo-7807407.jpeg?w=800" alt="Beef Tagliata" loading="lazy">
       <h3>Beef Tagliata</h3>
       <p>Μοσχάρι, ρόκα και παρμεζάνα.</p>
       <div class="price">28€</div>
     </div>
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/6046671/pexels-photo-6046671.jpeg?w=800" alt="Ψητό ψάρι" loading="lazy">
       <h3>Sea Bass</h3>
       <p>Λαβράκι με λαχανικά εποχής.</p>
       <div class="price">26€</div>
     </div>
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/23627779/pexels-photo-23627779.jpeg?w=800" alt="Seafood Risotto" loading="lazy">
       <h3>Seafood Risotto</h3>
       <p>Κρεμώδες ριζότο με θαλασσινά.</p>
       <div class="price">24€</div>
     </div>
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/6287545/pexels-photo-6287545.jpeg?w=800" alt="Fresh Pasta" loading="lazy">
       <h3>Fresh Pasta</h3>
       <p>Φρέσκα ζυμαρικά με μανιτάρια.</p>
       <div class="price">19€</div>
     </div>
 
     <div class="dish">
+      <img src="https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?w=800" alt="Cheesecake" loading="lazy">
       <h3>Cheesecake</h3>
       <p>Χειροποίητο cheesecake.</p>
       <div class="price">9€</div>
@@ -180,6 +224,7 @@ footer {
 <footer>
   <p>OLIVE RESTAURANT</p>
   <p>AI Restaurant Assistant — Demo Website</p>
+  <p>Δοκιμαστική ιστοσελίδα · Ενδεικτικές φωτογραφίες</p>
 </footer>
 
 <script>
@@ -193,162 +238,29 @@ function openChat() {
 </script>
 
 <script type="text/javascript">
-  (function(d, t) {
-    var v = d.createElement(t),
-        s = d.getElementsByTagName(t)[0];
+(function(d, t) {
+  var v = d.createElement(t),
+      s = d.getElementsByTagName(t)[0];
 
-    v.onload = function() {
-      window.voiceflow.chat.load({
-        verify: {
-          projectID: '6b305afd332581c52b82fa19'
-        },
-        url: 'https://general-runtime.voiceflow.com',
-        voice: {
-          url: 'https://runtime-api.voiceflow.com'
-        },
-        environmentID: 'main',
-        versionVariant: 'draft'
-      });
-    };
+  v.onload = function() {
+    window.voiceflow.chat.load({
+      verify: {
+        projectID: '6b305afd332581c52b82fa19'
+      },
+      url: 'https://general-runtime.voiceflow.com',
+      voice: {
+        url: 'https://runtime-api.voiceflow.com'
+      },
+      environmentID: 'main',
+      versionVariant: 'draft'
+    });
+  };
 
-    v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
-    v.type = 'text/javascript';
-    s.parentNode.insertBefore(v, s);
-  })(document, 'script');
+  v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+  v.type = 'text/javascript';
+  s.parentNode.insertBefore(v, s);
+})(document, 'script');
 </script>
 
 </body>
 </html>
-</head>
-<style>
-body {
-  background: #f5f1e8;
-  color: #252c20;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #202a1e;
-  padding: 18px;
-}
-
-nav a {
-  color: #e8dfc9;
-}
-
-.hero {
-  min-height: 90vh;
-  background:
-    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.65)),
-    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85')
-    center/cover no-repeat;
-  color: white;
-  background-color: #35432b;
-}
-
-.hero h1 {
-  font-size: clamp(70px,12vw,150px);
-  letter-spacing: 12px;
-  color: #fff8e9;
-}
-
-h2 {
-  color: #35432b;
-  font-size: 44px;
-}
-
-.btn {
-  background: #bc9a60;
-  color: #171d15;
-  border-radius: 4px;
-  transition: all .3s;
-}
-
-.btn:hover {
-  background: #d7bb85;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 90px 24px;
-  max-width: 1150px;
-}
-
-.dish {
-  background: #fffdf8;
-  border: 1px solid #ded5c5;
-  border-radius: 8px;
-  color: #252c20;
-  box-shadow: 0 8px 25px rgba(0,0,0,.06);
-  transition: transform .3s;
-}
-
-.dish:hover {
-  transform: translateY(-5px);
-}
-
-.price {
-  color: #94703c;
-}
-
-#reservation {
-  background: #35432b;
-  color: white;
-  max-width: none;
-}
-
-#reservation h2 {
-  color: #e8d2a4;
-}
-
-footer {
-  background: #202a1e;
-}
-</style>
-
-<style>
-.dish {
-  overflow: hidden;
-  padding: 0 0 25px;
-}
-
-.dish::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 230px;
-  background-size: cover;
-  background-position: center;
-  background-color: #e8dfd0;
-}
-
-.dish p {
-  padding: 0 18px;
-}
-
-.dish:nth-child(1)::before {
-  background-image: url('https://images.pexels.com/photos/1239312/pexels-photo-1239312.jpeg?w=800');
-}
-
-.dish:nth-child(2)::before {
-  background-image: url('https://images.pexels.com/photos/7807407/pexels-photo-7807407.jpeg?w=800');
-}
-
-.dish:nth-child(3)::before {
-  background-image: url('https://images.pexels.com/photos/6046671/pexels-photo-6046671.jpeg?w=800');
-}
-
-.dish:nth-child(4)::before {
-  background-image: url('https://images.pexels.com/photos/23627779/pexels-photo-23627779.jpeg?w=800');
-}
-
-.dish:nth-child(5)::before {
-  background-image: url('https://images.pexels.com/photos/6287545/pexels-photo-6287545.jpeg?w=800');
-}
-
-.dish:nth-child(6)::before {
-  background-image: url('https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?w=800');
-}
-</style>
